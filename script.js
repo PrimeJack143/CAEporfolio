@@ -67,7 +67,6 @@ const fmt = (p, u) =>
     ? p
     : (cur === "php" ? "₱" + p : "$" + u);
 
-// CATEGORY TABS
 function renderTabs() {
   $("tabs").innerHTML = DATA.map((d, i) =>
     `<button class="tab" role="tab"
@@ -84,7 +83,6 @@ function renderTabs() {
   });
 }
 
-// CATEGORY CONTENT
 function renderPanel() {
   const d = DATA[tab];
 
@@ -98,7 +96,6 @@ function renderPanel() {
   $("tabnote").textContent = d.note || "";
 }
 
-// RUSH FEE SETTINGS
 const RUSH = {
   banner: [0.75, 0.50, 0.10],
   carrd: [1.00, 0.80, 0.35],
@@ -112,7 +109,6 @@ const GRP = {
   Editing: "editing"
 };
 
-// ESTIMATOR
 function renderEst() {
   const keep = $("svc").value;
 
@@ -139,7 +135,6 @@ function renderEst() {
   renderRush();
 }
 
-// RUSH SELECTOR
 function renderRush() {
   const o = $("svc").selectedOptions[0];
 
@@ -167,7 +162,6 @@ function renderRush() {
   calc();
 }
 
-// PRICE CALCULATOR
 function calc() {
   const o = $("svc").selectedOptions[0];
 
@@ -198,14 +192,12 @@ function calc() {
   }
 }
 
-// ESTIMATOR EVENTS
 $("svc").onchange = () => {
   renderRush();
 };
 
 $("rush").onchange = calc;
 
-// CURRENCY SWITCH
 $("cur").onclick = () => {
   cur = cur === "php" ? "usd" : "php";
 
@@ -216,7 +208,6 @@ $("cur").onclick = () => {
   calc();
 };
 
-// DARK / LIGHT THEME
 function isDark() {
   const t = document.documentElement.dataset.theme;
 
@@ -236,7 +227,6 @@ $("theme").onclick = () => {
   syncTheme();
 };
 
-// PAGE NAVIGATION
 let tk = 0;
 
 function route() {
@@ -281,14 +271,12 @@ function route() {
 
 addEventListener("hashchange", route);
 
-// INITIALIZE
 syncTheme();
 renderTabs();
 renderPanel();
 renderEst();
 route();
 
-// IMAGE LIGHTBOX
 const lb = $("lb");
 
 document.querySelectorAll(".zoom").forEach(b =>
@@ -327,7 +315,6 @@ lb.querySelector("form").addEventListener("submit", e => {
   closeLb();
 });
 
-// BACKGROUND MUSIC PLAYER
 (function () {
   const a = $("bgm");
   const box = $("pl");
