@@ -1,22 +1,21 @@
-
 const DATA = [
   {
     k: "Square",
     items: [
-      ["QR code", 35, 3],
-      ["Icon / PFP", 30, 3],
-      ["Stamp", 25, 2],
-      ["Watermark", 25, 2]
+      ["QR code", 50, 3],
+      ["Icon / PFP", 50, 3],
+      ["Stamp", 45, 2],
+      ["Watermark", 45, 2]
     ]
   },
   {
     k: "Banner",
     note: "Portrait and landscape are the same price.",
     items: [
-      ["Custom banner", 40, 5],
-      ["Pricelist", 45, 5],
-      ["Template", 45, 6],
-      ["Wallpaper", 35, 5]
+      ["Custom banner", 65, 5],
+      ["Pricelist", 75, 5],
+      ["Template", 70, 6],
+      ["Wallpaper", 45, 5]
     ]
   },
   {
