@@ -10,7 +10,7 @@ const DATA = [
   },
   {
     k: "Banner",
-   note: "Kindly specify if your banner will be landscape or portrait.",
+    note: "Portrait and landscape are the same price.",
     items: [
       ["Custom banner", 65, 5],
       ["Pricelist", 75, 6],
