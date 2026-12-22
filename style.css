@@ -279,3 +279,40 @@ body{padding-bottom:104px}
 @media(min-width:680px) and (min-height:501px){
   .pl-vol{display:flex}
 }
+.find{max-width:640px;margin:48px auto 0}
+.find h2{font-size:clamp(24px,5vw,32px);margin:36px 0 16px}
+.find h2::after{margin-inline:auto}
+#q,#order{width:100%;font:inherit;padding:12px 18px;border:2px solid var(--ink);border-radius:18px;background:var(--surface);color:var(--ink)}
+#found{margin-top:14px;text-align:left}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.cats a{text-decoration:none;padding:24px 16px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.cats a span{color:var(--muted)}
+#v-cart .btns{margin-top:22px}
+#v-cart button.btn{font:inherit;font-weight:700;cursor:pointer}
+#order{margin-top:16px}
+#order[hidden],#found[hidden]{display:none}
+
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:30;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 32px);padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 10px 28px rgba(58,33,66,.3);opacity:0;visibility:hidden;transform:translate(-50%,-16px) scale(.92);transition:opacity .3s ease,transform .4s var(--spring),visibility .3s}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#toast a{font-weight:700;white-space:nowrap}
+#count{display:inline-block}
+#count.pop{animation:pop .5s var(--spring)}
+.row .tog{margin-left:10px}
+.tog.done{background:var(--pink);color:var(--on-pink);animation:pop .4s var(--spring)}
+#q{transition:box-shadow .25s ease,transform .25s var(--spring)}
+#q:focus{box-shadow:0 0 0 5px color-mix(in srgb,var(--pink) 55%,transparent);transform:scale(1.02)}
+.cats a{transition:transform .3s var(--spring),box-shadow .3s ease,border-color .3s ease}
+.cats a:focus-visible{transform:translateY(-6px)}
+.cats a:active{transform:scale(.95)}
+.view.on .cats a{animation:rise .6s var(--ease) backwards}
+.view.on .cats a:nth-child(2){animation-delay:.08s}
+.view.on .cats a:nth-child(3){animation-delay:.16s}
+.view.on .cats a:nth-child(4){animation-delay:.24s}
+@media (hover:hover){
+  .cats a:hover{transform:translateY(-6px);border-color:var(--pink-d);box-shadow:8px 10px 0 var(--line)}
+  .btn:hover,.tog:hover{transform:translateY(-2px);border-color:var(--pink-d)}
+  nav a:not([aria-current]):hover{background:var(--cyan);color:var(--cyan-d)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
