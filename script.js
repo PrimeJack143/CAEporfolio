@@ -10,7 +10,7 @@ const DATA = [
   },
   {
     k: "Banner",
-    note: "Kindly specify if your banner will be landscape or portrait.",
+   note: "Kindly specify if your banner will be landscape or portrait.",
     items: [
       ["Custom banner", 65, 5],
       ["Pricelist", 75, 6],
@@ -88,7 +88,7 @@ function renderPanel() {
   $("panel").innerHTML = d.items.map(([n, p, u, s]) =>
     `<div class="row">
       <b>${n}${s ? `<small>${s}</small>` : ""}</b>
-      <span>${fmt(p, u)}</span>
+      <span>${fmt(p, u)}${typeof p === "number" ? addBtn(n) : ""}</span>
     </div>`
   ).join("");
 
@@ -205,6 +205,8 @@ $("cur").onclick = () => {
 
   renderPanel();
   calc();
+  renderFound();
+  renderCart();
 };
 
 function isDark() {
@@ -458,3 +460,122 @@ lb.querySelector("form").addEventListener("submit", e => {
   vsync();
   meta();
 })();
+
+const cart = [];
+let toastTimer;
+
+function toast(msg) {
+  const t = $("toast");
+  t.querySelector("span").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem("cae-cart", JSON.stringify(cart.map(s => s.n)));
+  } catch {}
+}
+const SERVICES = DATA.slice(0, 4).flatMap(d =>
+  d.items.map(([n, p, u]) => ({ k: d.k, n, p, u }))
+);
+
+function addBtn(n) {
+  return ` <button class="tog" type="button" data-add="${DATA.flatMap(d => d.items).findIndex(x => x[0] === n)}">Add</button>`;
+}
+
+function renderFound() {
+  const q = $("q").value.trim().toLowerCase();
+  const hits = SERVICES.filter(s => (s.k + " " + s.n).toLowerCase().includes(q));
+
+  $("found").hidden = !q;
+  $("found").innerHTML = hits.map(s =>
+    `<div class="row"><b>${s.n}<small>${s.k}</small></b><span>${fmt(s.p, s.u)}${addBtn(s.n)}</span></div>`
+  ).join("") || `<div class="row">No match. Try a shorter word.</div>`;
+}
+
+function orderTotal() {
+  return fmt(
+    cart.reduce((t, s) => t + s.p, 0),
+    cart.reduce((t, s) => t + s.u, 0)
+  );
+}
+
+function renderCart() {
+  $("count").textContent = cart.length;
+  $("order").hidden = true;
+  $("copy").textContent = "Copy order";
+  $("cart").innerHTML = cart.length
+    ? cart.map((s, i) =>
+        `<div class="row"><b>${s.n}<small>${s.k}</small></b><span>${fmt(s.p, s.u)} <button class="tog" type="button" data-del="${i}">Remove</button></span></div>`
+      ).join("") + `<div class="row"><b>Total</b><span>${orderTotal()}</span></div>`
+    : `<div class="row">Your cart is empty. Add a service from the <a href="#pricelist">pricelist</a>.</div>`;
+}
+
+addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+
+  if (b.dataset.add !== undefined) {
+    const [n] = DATA.flatMap(d => d.items)[+b.dataset.add];
+    cart.push(SERVICES.find(s => s.n === n));
+    saveCart();
+    renderCart();
+    b.textContent = "Added ✓";
+    b.classList.add("done");
+    setTimeout(() => {
+      b.textContent = "Add";
+      b.classList.remove("done");
+    }, 1200);
+    toast(n + " added to your order");
+    const c = $("count");
+    c.classList.remove("pop");
+    void c.offsetWidth;
+    c.classList.add("pop");
+  } else if (b.dataset.del !== undefined) {
+    cart.splice(+b.dataset.del, 1);
+    saveCart();
+    renderCart();
+  }
+});
+
+$("copy").onclick = async () => {
+  if (!cart.length) return;
+
+  const text = "Hi! I would like to order:\n" +
+    cart.map(s => `- ${s.k}: ${s.n} (${fmt(s.p, s.u)})`).join("\n") +
+    `\nTotal: ${orderTotal()}`;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copy").textContent = "Copied ✓";
+    toast("Order copied. Paste it in your message.");
+  } catch {
+    $("order").value = text;
+    $("order").hidden = false;
+    $("order").select();
+  }
+};
+
+$("cats").innerHTML = DATA.slice(0, 4).map((d, i) =>
+  `<a class="card" href="#pricelist" data-cat="${i}"><h3>${d.k}</h3><span>See prices</span></a>`
+).join("");
+
+$("cats").querySelectorAll("a").forEach(a =>
+  a.onclick = () => {
+    tab = +a.dataset.cat;
+    renderTabs();
+    renderPanel();
+  }
+);
+
+$("q").oninput = renderFound;
+
+try {
+  JSON.parse(localStorage.getItem("cae-cart") || "[]").forEach(n => {
+    const s = SERVICES.find(x => x.n === n);
+    if (s) cart.push(s);
+  });
+} catch {}
+renderCart();
