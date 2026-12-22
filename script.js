@@ -4,31 +4,31 @@ const DATA = [
     items: [
       ["QR code", 50, 3],
       ["Icon / PFP", 50, 3],
-      ["Stamp", 45, 2],
-      ["Watermark", 45, 2]
+      ["Stamp", 60, 4],
+      ["Watermark", 60, 4]
     ]
   },
   {
     k: "Banner",
-    note: "Portrait and landscape are the same price.",
+    note: "Kindly specify if your banner will be landscape or portrait.",
     items: [
       ["Custom banner", 65, 5],
-      ["Pricelist", 75, 5],
+      ["Pricelist", 75, 6],
       ["Template", 70, 6],
-      ["Wallpaper", 45, 5]
+      ["Wallpaper", 45, 3]
     ]
   },
   {
     k: "Carrd",
     items: [
-      ["Intro page, simple", 80, 6],
-      ["Intro page, complex", 100, 8],
-      ["Extra page, simple", 60, 5],
-      ["Extra page, complex", 80, 6],
-      ["Artist Carrd Set, simple", 250, 20, "Intro + Terms &amp; Conditions / Terms of Service + Art Pricelist + Samples"],
-      ["Artist Carrd Set, complex", 350, 25, "Intro + Terms &amp; Conditions / Terms of Service + Art Pricelist + Samples"],
-      ["Piloting Carrd Set, simple", 400, 40, "Intro + Terms &amp; Conditions / Terms of Service + 1 Game Pricelist"],
-      ["Piloting Carrd Set, complex", 550, 45, "Intro + Terms &amp; Conditions / Terms of Service + 1 Game Pricelist"]
+      ["Intro page, simple", 90, 5],
+      ["Intro page, complex", 120, 7],
+      ["Extra page, simple", 75, 4],
+      ["Extra page, complex", 90, 5],
+      ["Artist Carrd Set, simple", 280, 15, "Intro + Terms &amp; Conditions / Terms of Service + Art Pricelist + Samples"],
+      ["Artist Carrd Set, complex", 350, 20, "Intro + Terms &amp; Conditions / Terms of Service + Art Pricelist + Samples"],
+      ["Piloting Carrd Set, simple", 450, 25, "Intro + Terms &amp; Conditions / Terms of Service + 1 Game Pricelist"],
+      ["Piloting Carrd Set, complex", 600, 35, "Intro + Terms &amp; Conditions / Terms of Service + 1 Game Pricelist"]
     ]
   },
   {
